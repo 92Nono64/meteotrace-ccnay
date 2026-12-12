@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123d78">
+  <meta name="description" content="Prévisions météo horaires et profil altimétrique sur trace GPX pour les adhérents du CCNay.">
+  <title>MétéoTrace — Adhérents CCNay</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icons/icon-192.png" alt="Logo MétéoTrace CCNay" class="brand-icon">
+      <div>
+        <h1>MétéoTrace</h1>
+        <p>Météo horaire &amp; profil GPX · Adhérents CCNay</p>
+      </div>
+    </div>
+    <button id="installBtn" class="btn-secondary" type="button" hidden>Installer</button>
+  </header>
+
+  <main class="container">
+    <form id="mtForm" class="card">
+      <label class="field">
+        <span>Fichier GPX</span>
+        <input id="gpxInput" type="file" accept=".gpx,application/gpx+xml" required>
+      </label>
+
+      <div class="grid-2">
+        <label class="field">
+          <span>Pratique</span>
+          <select id="practiceSelect">
+            <option value="cyclotouriste" selected>Cyclotouriste</option>
+            <option value="cyclosportive">Cyclosportive</option>
+            <option value="brm">BRM</option>
+            <option value="gravel">Gravel</option>
+            <option value="pedestre">Pédestre</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Allure moyenne</span>
+          <select id="speedSelect"></select>
+        </label>
+      </div>
+
+      <label id="customSpeedWrap" class="field" hidden>
+        <span>Vitesse personnalisée (km/h)</span>
+        <input id="customSpeedInput" type="number" step="0.5" min="1" max="60" value="23">
+      </label>
+
+      <div class="grid-2">
+        <label class="field">
+          <span>Date de départ</span>
+          <input id="dateInput" type="date" required>
+        </label>
+
+        <label class="field">
+          <span>Heure de départ</span>
+          <input id="timeInput" type="time" value="09:00" required>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-primary">Calculer la météo du parcours</button>
+    </form>
+
+    <section id="summaryBox" class="card summary" hidden aria-live="polite"></section>
+
+    <section id="profileWrap" class="card" hidden>
+      <h2>Profil altimétrique &amp; météo du parcours</h2>
+      <p id="profileMeta" class="profile-meta">Les conditions météo seront positionnées directement sur le profil.</p>
+      <svg id="elevationSvg" viewBox="0 0 700 180" role="img" aria-label="Profil altimétrique"></svg>
+    </section>
+
+    <section id="resultsWrap" class="card" hidden>
+      <h2 id="resultsTitle">Prévisions étape par étape</h2>
+      <div class="table-scroll">
+        <div id="resultsBox"></div>
+      </div>
+    </section>
+
+    <details class="card help-box">
+      <summary>Comment installer l’application (Android / iPhone)</summary>
+      <p><strong>Android (APK hors Play Store) :</strong> téléchargez le fichier <code>.apk</code> partagé, autorisez l’installation depuis votre navigateur ou gestionnaire de fichiers si demandé, puis lancez l’application.</p>
+      <p><strong>iPhone / iPad (Safari) :</strong> ouvrez cette page dans <strong>Safari</strong>, appuyez sur <strong>Partager</strong> puis sur <strong>Sur l’écran d’accueil</strong>.</p>
+    </details>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
