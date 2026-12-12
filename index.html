@@ -17,14 +17,14 @@
       <img src="./icons/icon-192.png" alt="Logo MétéoTrace CCNay" class="brand-icon">
       <div>
         <h1>MétéoTrace</h1>
-        <p>Météo horaire &amp; profil GPX · Adhérents CCNay</p>
+        <p>Votre météo de sortie, kilomètre après kilomètre · CCNay</p>
       </div>
     </div>
     <button id="installBtn" class="btn-secondary" type="button" hidden>Installer</button>
   </header>
 
   <main class="container">
-    <form id="mtForm" class="card">
+    <form id="mtForm" class="card" aria-label="Analyse météo d’un parcours GPX">
       <label class="field">
         <span>Fichier GPX</span>
         <input id="gpxInput" type="file" accept=".gpx,application/gpx+xml" required>
@@ -70,13 +70,13 @@
 
     <section id="summaryBox" class="card summary" hidden aria-live="polite"></section>
 
-    <section id="profileWrap" class="card" hidden>
+    <section id="profileWrap" class="card" hidden aria-label="Profil altimétrique et météo">
       <h2>Profil altimétrique &amp; météo du parcours</h2>
       <p id="profileMeta" class="profile-meta">Les conditions météo seront positionnées directement sur le profil.</p>
-      <svg id="elevationSvg" viewBox="0 0 700 180" role="img" aria-label="Profil altimétrique"></svg>
+      <div class="profile-chart-wrap"><svg id="elevationSvg" viewBox="0 0 700 240" role="img" aria-label="Profil altimétrique avec repères météo"></svg></div><div class="profile-legend"><span><i class="legend-line"></i> Dénivelé</span><span><i class="legend-dot"></i> Point météo</span><span class="legend-hint">Les prévisions détaillées sont affichées juste en dessous.</span></div>
     </section>
 
-    <section id="resultsWrap" class="card" hidden>
+    <section id="resultsWrap" class="card" hidden aria-label="Prévisions météo détaillées">
       <h2 id="resultsTitle">Prévisions étape par étape</h2>
       <div class="table-scroll">
         <div id="resultsBox"></div>
@@ -89,6 +89,8 @@
       <p><strong>iPhone / iPad (Safari) :</strong> ouvrez cette page dans <strong>Safari</strong>, appuyez sur <strong>Partager</strong> puis sur <strong>Sur l’écran d’accueil</strong>.</p>
     </details>
   </main>
+
+  <footer class="app-copyright" aria-label="Copyright">© 2026 S.NOVI@CCNAY</footer>
 
   <script src="./app.js"></script>
 </body>
