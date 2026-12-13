@@ -211,4 +211,69 @@
     },{rootMargin:'-18% 0px -62% 0px',threshold:[0,.15,.35]});
     navTargets.forEach(([,id])=>{const el=$(id);if(el)navObserver.observe(el);});
   }
+
+  // Suivi GPS à l'écran (le navigateur suspend ce suivi lorsque l'application est réellement arrêtée).
+  let gpsWatchId=null, gpsPaused=false, gpsLastFix=null, gpsTotalMeters=0, gpsMarker=null, gpsAccuracyCircle=null;
+  const gpsStart=$('gpsStartBtn'), gpsPause=$('gpsPauseBtn'), gpsStop=$('gpsStopBtn');
+  const gpsMsg=$('gpsMessage');
+  const gpsFmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d).replace('.',','):'—';
+  function gpsState(label){$('gpsState').textContent=label;}
+  function nearestRouteDistanceKm(lat,lon){
+    if(!track?.points?.length)return null;
+    let best=Infinity;
+    for(let i=0;i<track.points.length;i+=Math.max(1,Math.floor(track.points.length/2500))){
+      const p=track.points[i], d=haversine({lat,lon},{lat:p.lat,lon:p.lon})*1000;
+      if(d<best)best=d;
+    }
+    return best/1000;
+  }
+  function gpsFix(pos){
+    const c=pos.coords, lat=c.latitude, lon=c.longitude;
+    if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
+    if(gpsLastFix){
+      const dt=(pos.timestamp-gpsLastFix.time)/1000;
+      const step=haversine(gpsLastFix,{lat,lon})*1000;
+      // Écarte les sauts GPS manifestement aberrants.
+      if(dt>0 && dt<120 && step<Math.max(250,dt*55))gpsTotalMeters+=step;
+    }
+    gpsLastFix={lat,lon,time:pos.timestamp};
+    $('gpsSpeed').textContent=(Number.isFinite(c.speed)&&c.speed>=0?gpsFmt(c.speed*3.6,1):'—')+' km/h';
+    $('gpsDistance').textContent=gpsFmt(gpsTotalMeters/1000,2)+' km';
+    $('gpsAltitude').textContent=Number.isFinite(c.altitude)?gpsFmt(c.altitude,0)+' m':'— m';
+    if(routeMap && window.L){
+      if(!gpsMarker)gpsMarker=L.marker([lat,lon],{icon:L.divIcon({className:'',html:'<span class="gps-position-marker"></span>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:1200}).addTo(routeMap);
+      else gpsMarker.setLatLng([lat,lon]);
+      if(c.accuracy && c.accuracy<500){
+        if(!gpsAccuracyCircle)gpsAccuracyCircle=L.circle([lat,lon],{radius:c.accuracy,color:'#0878f9',weight:1,fillOpacity:.08,interactive:false}).addTo(routeMap);
+        else gpsAccuracyCircle.setLatLng([lat,lon]).setRadius(c.accuracy);
+      }
+    }
+    const deviation=nearestRouteDistanceKm(lat,lon);
+    $('gpsDeviation').textContent=deviation===null?'Pas de GPX':gpsFmt(deviation*1000,0)+' m';
+    if(deviation!==null && deviation>0.15)gpsMsg.textContent='Attention : vous semblez à plus de 150 m du tracé GPX.';
+    else gpsMsg.textContent='Position GPS actualisée · précision ±'+gpsFmt(c.accuracy,0)+' m.';
+  }
+  function gpsError(err){
+    const messages={1:'Autorisation de localisation refusée. Autorisez la position dans les réglages.',2:'Position GPS indisponible. Vérifiez le GPS du téléphone.',3:'Délai de localisation dépassé.'};
+    gpsMsg.textContent=messages[err.code]||'Erreur de géolocalisation.';
+    gpsState('GPS indisponible');
+  }
+  function stopGpsWatch(){if(gpsWatchId!==null){navigator.geolocation.clearWatch(gpsWatchId);gpsWatchId=null;}}
+  gpsStart?.addEventListener('click',()=>{
+    if(!('geolocation' in navigator)){gpsMsg.textContent='La géolocalisation n’est pas disponible dans ce navigateur.';return;}
+    if(!window.isSecureContext && location.hostname!=='localhost'){gpsMsg.textContent='La géolocalisation exige HTTPS.';return;}
+    stopGpsWatch();gpsPaused=false;gpsLastFix=null;gpsTotalMeters=0;
+    gpsStart.disabled=true;gpsPause.disabled=false;gpsStop.disabled=false;gpsPause.textContent='Ⅱ Pause';gpsState('Recherche GPS…');
+    gpsMsg.textContent='Recherche des satellites… Acceptez la demande d’autorisation.';
+    gpsWatchId=navigator.geolocation.watchPosition(gpsFix,gpsError,{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
+  });
+  gpsPause?.addEventListener('click',()=>{
+    if(!gpsPaused){stopGpsWatch();gpsPaused=true;gpsPause.textContent='▶ Reprendre';gpsState('En pause');gpsMsg.textContent='Suivi mis en pause.';}
+    else{gpsPaused=false;gpsState('Recherche GPS…');gpsPause.textContent='Ⅱ Pause';gpsWatchId=navigator.geolocation.watchPosition(gpsFix,gpsError,{enableHighAccuracy:true,maximumAge:1000,timeout:20000});}
+  });
+  gpsStop?.addEventListener('click',()=>{
+    stopGpsWatch();gpsPaused=false;gpsStart.disabled=false;gpsPause.disabled=true;gpsStop.disabled=true;gpsPause.textContent='Ⅱ Pause';gpsState('GPS arrêté');gpsMsg.textContent='Suivi arrêté. Distance de cette session : '+gpsFmt(gpsTotalMeters/1000,2)+' km.';
+  });
+  window.addEventListener('pagehide',stopGpsWatch);
+
 })();

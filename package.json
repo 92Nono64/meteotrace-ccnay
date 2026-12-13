@@ -1,10 +1,11 @@
 {
-  "name": "apk_meteo",
-  "version": "1.7.0",
-  "description": "",
+  "name": "meteotrace-ccnay",
+  "version": "1.13.0",
+  "description": "Application météo et suivi de parcours GPX du Cercle Cyclotouriste Nayais",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "sync:android": "cap sync android",
+    "open:android": "cap open android"
   },
   "keywords": [],
   "author": "",

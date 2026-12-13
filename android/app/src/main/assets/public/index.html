@@ -85,6 +85,13 @@
       <p class="map-note">Le tracé GPX reste affiché au-dessus du fond de carte, même si les tuiles météo ou cartographiques tardent à charger. Connexion Internet nécessaire pour les fonds de carte. Les fonds IGN, OpenStreetMap, CyclOSM et Esri restent soumis à leurs conditions d’utilisation.</p>
     </section>
 
+    <section id="gpsPanel" class="card gps-panel" aria-label="Suivi GPS en direct">
+      <div class="section-heading"><div><h2>Suivi GPS</h2><p class="profile-meta">Position en direct pendant votre sortie.</p></div><span id="gpsState" class="map-badge">GPS arrêté</span></div>
+      <div class="gps-actions"><button id="gpsStartBtn" class="btn-primary" type="button">▶ Démarrer le GPS</button><button id="gpsPauseBtn" class="btn-secondary" type="button" disabled>Ⅱ Pause</button><button id="gpsStopBtn" class="btn-secondary" type="button" disabled>■ Arrêter</button></div>
+      <div class="gps-stats"><div><small>Vitesse</small><strong id="gpsSpeed">— km/h</strong></div><div><small>Distance GPS</small><strong id="gpsDistance">0,00 km</strong></div><div><small>Altitude</small><strong id="gpsAltitude">— m</strong></div><div><small>Écart au GPX</small><strong id="gpsDeviation">—</strong></div></div>
+      <p id="gpsMessage" class="map-note" role="status" aria-live="polite">Le suivi GPS démarre uniquement après votre autorisation.</p>
+    </section>
+
     <section id="weatherRefreshPanel" class="card refresh-panel" hidden aria-label="Actualisation météo">
       <div class="refresh-head"><div><strong>Actualisation météo</strong><small id="refreshStatus">Automatique toutes les 15 minutes · Wi-Fi et données mobiles</small></div><span id="refreshIndicator" class="refresh-indicator">● Active</span></div>
       <div class="refresh-actions"><span id="lastRefreshLabel">Dernière mise à jour : —</span><button id="refreshNowBtn" class="refresh-button" type="button">↻ Actualiser maintenant</button></div>

@@ -135,3 +135,13 @@ html[data-theme="night"] .map-badge{background:#1b3d66;color:#c5e0ff}html[data-t
 
 /* Version 1.10 : légende du tracé GPX */
 .legend-route-line{display:inline-block;width:25px;height:0;border-top:5px solid #0878dc;border-bottom:2px solid #fff;filter:drop-shadow(0 0 1px #334155);border-radius:4px}
+
+/* Suivi GPS MétéoTrace 1.13 */
+.gps-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.gps-actions button{min-height:44px}
+.gps-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.gps-stats>div{background:var(--card-bg,#f3f6fa);border:1px solid var(--border,#d9e1eb);border-radius:12px;padding:10px;min-width:0}
+.gps-stats small{display:block;color:var(--muted,#667085);font-size:12px}
+.gps-stats strong{display:block;margin-top:4px;font-size:17px;overflow-wrap:anywhere}
+@media(max-width:520px){.gps-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gps-position-marker{background:#0878f9;border:3px solid white;border-radius:50%;width:20px;height:20px;box-shadow:0 1px 7px #0008}
