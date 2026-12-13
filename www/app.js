@@ -124,6 +124,48 @@
     setTimeout(()=>routeMap.invalidateSize(),120);
     return true;
   }
+  // Affichage plein écran de la carte avec retour direct au menu principal.
+  const mapFullscreenBtn=$('mapFullscreenBtn');
+  const mapReturnBtn=$('mapReturnBtn');
+  const mapSection=$('mapWrap');
+  async function setMapFullscreen(active,returnToMenu=false){
+    if(!mapSection)return;
+    if(active){
+      // Demande le vrai plein écran quand le navigateur/WebView le permet.
+      // Le mode CSS reste le repli pour iOS/Safari et les WebView sans Fullscreen API.
+      try{
+        if(!document.fullscreenElement && mapSection.requestFullscreen){
+          await mapSection.requestFullscreen({navigationUI:'hide'});
+        }
+      }catch(_err){ /* Le plein écran CSS prend le relais. */ }
+      mapSection.classList.add('map-is-fullscreen');
+      document.body.classList.add('map-view-active');
+    }else{
+      mapSection.classList.remove('map-is-fullscreen');
+      document.body.classList.remove('map-view-active');
+      if(document.fullscreenElement && document.exitFullscreen){
+        try{await document.exitFullscreen();}catch(_err){ /* Déjà quitté par le système. */ }
+      }
+    }
+    if(mapFullscreenBtn){mapFullscreenBtn.setAttribute('aria-pressed',String(active));mapFullscreenBtn.textContent=active?'↙ Réduire':'⛶ Plein écran';}
+    if(routeMap){setTimeout(()=>{routeMap.invalidateSize({pan:false});},250);}
+    if(!active && returnToMenu){
+      const home=$('homeSection');
+      if(home){home.scrollIntoView({behavior:'smooth',block:'start'});}
+      document.querySelectorAll('.bottom-nav-item').forEach(item=>item.classList.toggle('is-active',item.dataset.nav==='home'));
+    }
+  }
+  mapFullscreenBtn?.addEventListener('click',()=>setMapFullscreen(!mapSection.classList.contains('map-is-fullscreen')));
+  mapReturnBtn?.addEventListener('click',()=>setMapFullscreen(false,true));
+  document.addEventListener('fullscreenchange',()=>{
+    if(!document.fullscreenElement && mapSection?.classList.contains('map-is-fullscreen')){
+      mapSection.classList.remove('map-is-fullscreen');document.body.classList.remove('map-view-active');
+      if(mapFullscreenBtn){mapFullscreenBtn.setAttribute('aria-pressed','false');mapFullscreenBtn.textContent='⛶ Plein écran';}
+      if(routeMap)setTimeout(()=>routeMap.invalidateSize({pan:false}),180);
+    }
+  });
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mapSection?.classList.contains('map-is-fullscreen'))setMapFullscreen(false,false);});
+
   function renderMap(t,rows){
     if(!initRouteMap())return;
     routeLayer.clearLayers();weatherLayer.clearLayers();mapMarkersByKm.clear();

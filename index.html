@@ -78,7 +78,7 @@
     </section>
 
     <section id="mapWrap" class="card map-card" hidden aria-label="Carte topographique du parcours">
-      <div class="section-heading"><div><h2>Carte topographique</h2><p class="profile-meta">Trace GPX, départ, arrivée et points météo.</p></div><span class="map-badge">⛰ Relief</span></div>
+      <div class="section-heading map-heading"><div><h2>Carte topographique</h2><p class="profile-meta">Trace GPX, départ, arrivée et points météo.</p></div><div class="map-heading-actions"><span class="map-badge">⛰ Relief</span><button id="mapFullscreenBtn" class="map-action-btn" type="button" aria-pressed="false">⛶ Plein écran</button><button id="mapReturnBtn" class="map-action-btn map-return-btn" type="button">← Retour au menu</button></div></div>
       <div class="map-controls"><label for="mapStyleSelect">Style de carte</label><select id="mapStyleSelect" aria-label="Choisir le fond de carte"><option value="topo">⛰️ Topographique</option><option value="cycling">🚴 Cyclisme</option><option value="standard">🗺️ Classique</option><option value="satellite">🛰️ Satellite</option><option value="ign">🇫🇷 Plan IGN</option></select></div>
       <div id="routeMap" role="application" aria-label="Carte du parcours cycliste"></div>
       <div class="map-legend"><span><i class="legend-route-line"></i> Tracé GPX</span><span><i class="map-dot map-start"></i> Départ</span><span><i class="map-dot map-finish"></i> Arrivée</span><span><i class="map-dot map-weather"></i> Point météo</span></div>

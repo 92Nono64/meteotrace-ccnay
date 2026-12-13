@@ -1,6 +1,6 @@
 {
   "name": "meteotrace-ccnay",
-  "version": "1.13.0",
+  "version": "1.13.1",
   "description": "Application météo et suivi de parcours GPX du Cercle Cyclotouriste Nayais",
   "main": "index.js",
   "scripts": {

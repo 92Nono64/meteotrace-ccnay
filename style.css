@@ -145,3 +145,21 @@ html[data-theme="night"] .map-badge{background:#1b3d66;color:#c5e0ff}html[data-t
 .gps-stats strong{display:block;margin-top:4px;font-size:17px;overflow-wrap:anywhere}
 @media(max-width:520px){.gps-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gps-position-marker{background:#0878f9;border:3px solid white;border-radius:50%;width:20px;height:20px;box-shadow:0 1px 7px #0008}
+
+/* Version 1.13.1 — affichage carte plein écran et retour menu */
+.map-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.map-action-btn{min-height:42px;padding:9px 13px;border:1px solid #b9cce2;border-radius:11px;background:#edf5ff;color:#124f98;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer;white-space:nowrap}
+.map-action-btn:focus-visible{outline:3px solid #1677d255;outline-offset:2px}
+.map-return-btn{background:#12365f;color:#fff;border-color:#12365f}
+#mapWrap.map-is-fullscreen{position:fixed!important;inset:0!important;z-index:10000!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:var(--surface)!important;display:flex!important;flex-direction:column!important;gap:10px!important}
+#mapWrap.map-is-fullscreen .map-heading{align-items:center;flex-wrap:wrap}
+#mapWrap.map-is-fullscreen .map-heading h2{margin:0;font-size:1rem}
+#mapWrap.map-is-fullscreen .map-heading .profile-meta{display:none}
+#mapWrap.map-is-fullscreen .map-controls{margin:0;flex-shrink:0}
+#mapWrap.map-is-fullscreen #routeMap{height:0!important;min-height:0!important;max-height:none!important;flex:1 1 0!important;width:100%!important;min-width:0!important;margin:0!important;border-radius:12px}
+#mapWrap.map-is-fullscreen .map-legend{margin:0;flex-shrink:0}
+#mapWrap.map-is-fullscreen .map-note{display:none}
+body.map-view-active{overflow:hidden!important}
+body.map-view-active .topbar,body.map-view-active .container>*:not(#mapWrap),body.map-view-active .bottom-nav,body.map-view-active .app-copyright{display:none!important}
+body.map-view-active .container{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+@media(max-width:560px){.map-heading-actions{width:100%;justify-content:space-between}.map-action-btn{font-size:.76rem;padding:8px 10px;min-height:44px}#mapWrap.map-is-fullscreen{padding-left:8px!important;padding-right:8px!important}}
