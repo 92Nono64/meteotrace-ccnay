@@ -29,7 +29,7 @@ body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-
 .summary{display:block}.summary-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}.eyebrow{font-size:.68rem;letter-spacing:.14em;font-weight:850;color:#7a8ba2}.summary-head strong{font-size:2.25rem;color:var(--blue);letter-spacing:-.065em;font-weight:880}.summary-head small{font-size:.92rem;font-weight:750}
 .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:17px 0 10px}.stat{display:grid;gap:6px;padding:14px;border:1px solid #e8eef6;border-radius:15px;background:linear-gradient(145deg,#fbfdff,#f5f8fd)}.stat span{font-size:.74rem;color:var(--muted);font-weight:650}.stat b{font-size:1.04rem;color:var(--navy);letter-spacing:-.02em}.muted{margin:5px 0 0;color:var(--muted);font-size:.78rem;line-height:1.5}
 #profileWrap{overflow:hidden}#profileWrap h2:before{content:"↗";display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#e8f2ff;color:var(--blue);font-size:1rem}#resultsWrap h2:before{content:"☁";display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#e8f2ff;color:var(--blue);font-size:.95rem}
-.profile-meta{margin:-7px 0 16px;color:#53677f;font-size:.94rem;line-height:1.55;font-weight:650}.profile-chart-wrap{width:100%;overflow:hidden;border:1px solid #e4edf8;border-radius:18px;background:linear-gradient(180deg,#f5faff,#fff);padding:10px 8px 4px}svg{width:100%;height:auto;display:block}#elevationSvg{overflow:visible;min-height:220px}#elevationSvg text{font-size:15px;fill:#526982;font-weight:750}.chart-grid{stroke:#dce7f3;stroke-width:1.2;stroke-dasharray:4 5}.profile-weather-icon{font-size:21px}.profile-weather-point{cursor:default}.profile-legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;padding:14px 3px 1px;color:#526982;font-size:.78rem;font-weight:750}.profile-legend span{display:inline-flex;align-items:center;gap:7px}.legend-line{display:inline-block;width:19px;height:4px;border-radius:4px;background:#1685e8}.legend-dot{display:inline-block;width:11px;height:11px;border:3px solid #1677d2;border-radius:50%;background:#fff}.profile-legend .legend-hint{width:100%;font-size:.76rem;font-weight:550;color:var(--muted)}
+.profile-meta{margin:-7px 0 16px;color:#53677f;font-size:.94rem;line-height:1.55;font-weight:650}.profile-chart-wrap{width:100%;overflow:hidden;border:1px solid #e4edf8;border-radius:18px;background:linear-gradient(180deg,#f5faff,#fff);padding:10px 8px 4px}#elevationSvg{width:100%;height:auto;display:block;overflow:visible;min-height:220px}#elevationSvg text{font-size:15px;fill:#526982;font-weight:750}.chart-grid{stroke:#dce7f3;stroke-width:1.2;stroke-dasharray:4 5}.profile-weather-icon{font-size:21px}.profile-weather-point{cursor:default}.profile-legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;padding:14px 3px 1px;color:#526982;font-size:.78rem;font-weight:750}.profile-legend span{display:inline-flex;align-items:center;gap:7px}.legend-line{display:inline-block;width:19px;height:4px;border-radius:4px;background:#1685e8}.legend-dot{display:inline-block;width:11px;height:11px;border:3px solid #1677d2;border-radius:50%;background:#fff}.profile-legend .legend-hint{width:100%;font-size:.76rem;font-weight:550;color:var(--muted)}
 .forecast-list{display:grid;gap:11px}.forecast-card{border:1px solid #e6edf6;border-radius:17px;padding:15px;background:linear-gradient(125deg,#fff 0%,#f8fbff 100%);box-shadow:0 4px 13px rgba(15,48,85,.035);transition:transform .16s,border-color .16s}.forecast-card:hover{transform:translateY(-1px);border-color:#c8dbf2}.forecast-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.forecast-km{font-weight:850;color:#1769d4;font-size:.82rem;background:#eaf3ff;padding:6px 10px;border-radius:9px}.forecast-time{font-weight:800;color:var(--navy);font-size:.86rem}.weather-main{display:flex;align-items:center;gap:12px}.weather-icon{font-size:2rem;line-height:1}.weather-main>div{display:grid;gap:3px}.weather-main b{font-size:1.3rem;color:var(--navy);letter-spacing:-.04em}.weather-main small{font-size:.77rem;color:var(--muted)}.wind-pill{margin-left:auto;border-radius:30px;padding:7px 10px;font-size:.68rem;font-weight:850;white-space:nowrap}.wind-good{background:#e4f7ec;color:#18713d}.wind-side{background:#fff5dc;color:#875b08}.wind-bad{background:#ffebea;color:#a32e27}.weather-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:13px;border-top:1px solid #e9eff6;font-size:.84rem;line-height:1.4;color:#52677f}.weather-details span{display:flex;align-items:center;gap:6px;min-height:28px}
 .table-scroll{overflow-x:auto}.help-box summary{cursor:pointer;font-weight:820;color:var(--navy);list-style:none;display:flex;align-items:center;gap:10px}.help-box summary::-webkit-details-marker{display:none}.help-box summary:before{content:"?";display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#edf4ff;color:var(--blue);font-weight:900}.help-box summary:after{content:"＋";margin-left:auto;color:var(--blue);font-size:1.1rem}.help-box[open] summary:after{content:"−"}.help-box p{margin:13px 0 0;font-size:.84rem;line-height:1.65;color:var(--muted)}.help-box code{background:#eef3f8;color:var(--text);padding:3px 6px;border-radius:6px}
 [hidden]{display:none!important}
@@ -42,3 +42,96 @@ body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-
 .app-copyright{width:min(820px,100%);margin:8px auto 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));text-align:center;color:#718096;font-size:.72rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
 .app-copyright:before{content:"";display:block;width:42px;height:2px;margin:0 auto 12px;border-radius:2px;background:linear-gradient(90deg,#1769e0,#54d4e8)}
 @media(max-width:560px){.app-copyright{font-size:.7rem;padding-top:13px}}
+
+/* Actualisation météo automatique */
+.refresh-panel{padding:17px 19px;border-color:#d8e8fa;background:linear-gradient(125deg,#f7fbff,#fff)}
+.refresh-head,.refresh-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.refresh-head strong{display:block;color:var(--navy);font-size:.98rem;font-weight:850}
+.refresh-head small{display:block;margin-top:4px;color:var(--muted);font-size:.76rem;line-height:1.4}
+.refresh-indicator{flex-shrink:0;color:#16834a;font-size:.75rem;font-weight:850;background:#e8f8ef;padding:7px 10px;border-radius:20px}
+.refresh-actions{margin-top:13px;padding-top:12px;border-top:1px solid #e4edf7;color:#62748a;font-size:.76rem}
+.refresh-button{border:0;border-radius:11px;background:#e8f2ff;color:#145cb5;padding:10px 12px;font:inherit;font-weight:850;cursor:pointer;white-space:nowrap}
+.refresh-button:disabled{opacity:.55;cursor:wait}
+@media(max-width:390px){.refresh-actions{align-items:flex-start;flex-direction:column}.refresh-button{width:100%;min-height:43px}}
+
+
+/* Version 1.6 — résumé de parcours et thèmes jour/nuit */
+.topbar-actions{position:relative;z-index:2;display:flex;align-items:center;gap:9px;flex-shrink:0}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 12px;border:1px solid rgba(255,255,255,.28);border-radius:13px;background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer;backdrop-filter:blur(10px)}
+.theme-toggle:active{transform:scale(.97)}.theme-icon{font-size:1.05rem;line-height:1}
+.route-summary{padding:0;overflow:hidden}
+.route-summary-top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 22px 19px;background:linear-gradient(120deg,#0b2444,#155ca5);color:#fff}
+.route-summary-top .eyebrow{color:#b9d8fa}.route-summary-top h2{margin:6px 0 5px;color:#fff;font-size:1.25rem}.route-date{margin:0;color:rgba(255,255,255,.78);font-size:.82rem;font-weight:600}
+.route-distance{display:grid;justify-items:end;flex-shrink:0}.route-distance strong{font-size:clamp(2.5rem,9vw,3.8rem);line-height:.95;letter-spacing:-.07em;color:#fff;font-weight:900}.route-distance span{margin-top:7px;color:#c6e2ff;font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.route-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:17px 19px 13px}
+.route-stat{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--stat-bg,#f7faff)}
+.route-stat-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:#e6f1ff;font-size:1.3rem}
+.route-stat>div{display:grid;gap:5px;min-width:0}.route-stat small{font-size:.72rem;color:var(--muted);font-weight:700}.route-stat b{font-size:1.05rem;color:var(--text);font-weight:850;overflow-wrap:anywhere}
+.route-stat-primary{border-color:#cfe3ff;background:linear-gradient(135deg,#f0f7ff,#fff)}.route-stat-primary .route-stat-icon{background:#dcecff}
+.route-extra{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 19px 18px;padding:12px 14px;border-radius:12px;background:var(--soft-bg,#f2f6fc);font-size:.78rem;color:var(--muted)}.route-extra strong{color:var(--text);text-align:right}
+html[data-theme="night"]{color-scheme:dark;--bg:#0b1220;--surface:#121d2e;--text:#e8eef8;--muted:#a3b2c7;--line:#29384d;--stat-bg:#172438;--soft-bg:#172438;--shadow:0 14px 38px rgba(0,0,0,.24);--shadow-hover:0 18px 44px rgba(0,0,0,.32)}
+html[data-theme="night"] body{background:radial-gradient(ellipse at 85% 0%,rgba(47,140,255,.12),transparent 34rem),linear-gradient(180deg,#0c1728,#080f1b 65%);color:var(--text)}
+html[data-theme="night"] .card{background:rgba(18,29,46,.97);border-color:#26364b;color:var(--text)}
+html[data-theme="night"] .card h2,html[data-theme="night"] .field,html[data-theme="night"] .summary-head small,html[data-theme="night"] .route-stat b{color:#e8eef8}
+html[data-theme="night"] .field input,html[data-theme="night"] .field select{background:#0d1929;border-color:#34465e;color:#edf4ff}
+html[data-theme="night"] .field input[type=file]{background:#14253b;border-color:#46658a}
+html[data-theme="night"] .profile-meta,html[data-theme="night"] .profile-legend{color:#b5c5d9}
+html[data-theme="night"] .profile-chart-wrap{background:linear-gradient(180deg,#14243a,#101b2c);border-color:#30445e}
+html[data-theme="night"] #elevationSvg text{fill:#c4d2e5}
+html[data-theme="night"] .chart-grid{stroke:#344860}
+html[data-theme="night"] .forecast-card{background:linear-gradient(125deg,#17263b,#111d2e);border-color:#2a3b52}
+html[data-theme="night"] .forecast-time,html[data-theme="night"] .weather-main b{color:#edf4ff}
+html[data-theme="night"] .weather-details{color:#b5c5d9;border-color:#2a3b52}
+html[data-theme="night"] .forecast-km{background:#18385f;color:#9ccaff}
+html[data-theme="night"] .refresh-panel{background:linear-gradient(125deg,#14263d,#111d2e);border-color:#2d4969}
+html[data-theme="night"] .refresh-head strong{color:#edf4ff}
+html[data-theme="night"] .refresh-actions{border-color:#2b3d54;color:#b5c5d9}
+html[data-theme="night"] .refresh-button{background:#1b3d66;color:#c5e0ff}
+html[data-theme="night"] .status{background:#152c46;color:#c5e0ff;border-color:#294b70}
+html[data-theme="night"] .status.error{background:#3a2026;color:#ffc5c0;border-color:#69353b}
+html[data-theme="night"] .status.success{background:#173629;color:#b9f0cf;border-color:#285c43}
+html[data-theme="night"] .route-stat{background:#172438;border-color:#2b3d54}
+html[data-theme="night"] .route-stat-primary{background:linear-gradient(135deg,#172f4d,#172438);border-color:#34577d}
+html[data-theme="night"] .route-stat-icon{background:#203c5e}
+html[data-theme="night"] .route-extra{background:#172438;color:#b5c5d9}
+html[data-theme="night"] .route-extra strong{color:#edf4ff}
+html[data-theme="night"] .help-box summary{color:#e8eef8}
+html[data-theme="night"] .help-box code{background:#26364b;color:#edf4ff}
+html[data-theme="night"] .app-copyright{color:#8799b2}
+@media(max-width:560px){.topbar-actions{gap:6px}.theme-toggle{min-height:40px;padding:8px 10px}.theme-label{font-size:.72rem}.route-summary-top{padding:18px 16px}.route-summary-top h2{font-size:1.08rem}.route-date{font-size:.74rem;line-height:1.4}.route-stats-grid{gap:8px;padding:13px 12px 10px}.route-stat{gap:9px;padding:11px 9px;border-radius:14px}.route-stat-icon{width:36px;height:36px;flex-basis:36px;font-size:1.1rem;border-radius:11px}.route-stat small{font-size:.68rem}.route-stat b{font-size:.96rem}.route-extra{margin:0 12px 13px;padding:11px 12px;font-size:.74rem}}
+@media(max-width:370px){.theme-label{display:none}.theme-toggle{width:40px;padding:8px}.route-distance strong{font-size:2.35rem}.route-stats-grid{grid-template-columns:1fr}.route-stat{padding:10px 12px}}
+
+
+/* Version 1.7 — ergonomie mobile et navigation principale */
+:root{scroll-padding-top:18px;scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.container{gap:16px}
+.card{scroll-margin-top:14px}
+.bottom-nav{position:fixed;z-index:50;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border:1px solid rgba(218,229,242,.95);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(13,39,73,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.bottom-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border-radius:13px;text-decoration:none;color:#718096;font-weight:750;transition:background .18s,color .18s,transform .18s}
+.bottom-nav-item>span{font-size:1.28rem;line-height:1.1}.bottom-nav-item small{font-size:.68rem;letter-spacing:.01em}.bottom-nav-item.is-active{background:#eaf3ff;color:#145fbd}.bottom-nav-item:active{transform:scale(.96)}
+#mtForm{padding-top:21px}.field{font-size:.86rem}.field input,.field select{min-height:54px;font-size:1rem}.btn-primary{min-height:58px;font-size:1rem}
+.route-summary-top{background:radial-gradient(circle at 90% 15%,rgba(75,177,255,.32),transparent 34%),linear-gradient(120deg,#091c35,#155ca5)}
+.route-distance strong{font-variant-numeric:tabular-nums}.route-stat{min-height:78px}.route-stat b{font-variant-numeric:tabular-nums}
+#profileWrap,#resultsWrap{scroll-margin-top:12px}.forecast-card{transition:transform .16s,box-shadow .16s}.forecast-card:active{transform:scale(.99)}
+html[data-theme="night"] .bottom-nav{background:rgba(13,23,39,.94);border-color:#293a50;box-shadow:0 -8px 30px rgba(0,0,0,.32)}
+html[data-theme="night"] .bottom-nav-item{color:#a7b7cc}html[data-theme="night"] .bottom-nav-item.is-active{background:#193b63;color:#c9e2ff}
+html[data-theme="night"] .route-summary-top{background:radial-gradient(circle at 90% 15%,rgba(75,177,255,.2),transparent 34%),linear-gradient(120deg,#071426,#123e70)}
+html[data-theme="night"] .route-stat small{color:#aebed2}
+html[data-theme="night"] .help-box p{color:#aebed2}
+html[data-theme="night"] .app-copyright{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.bottom-nav{bottom:18px;border-radius:18px;border-bottom:1px solid rgba(218,229,242,.95)}body{padding-bottom:120px}.container{width:min(900px,100%)} }
+@media(max-width:560px){.container{margin:12px auto;padding:0 10px;gap:11px}.card{padding:16px;border-radius:18px}.bottom-nav{width:100%;border-radius:17px 17px 0 0}.bottom-nav-item{min-height:51px}.bottom-nav-item>span{font-size:1.2rem}.bottom-nav-item small{font-size:.66rem}.route-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.route-stat{min-height:76px}.route-stat b{font-size:1rem}.route-stat small{font-size:.7rem}}
+@media(max-width:350px){.bottom-nav{padding-left:5px;padding-right:5px}.bottom-nav-item small{font-size:.61rem}.route-stats-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bottom-nav-item,.forecast-card{transition:none}}
+
+/* Version 1.8 — carte topographique et repères météo */
+.map-card{padding:18px;overflow:hidden}.section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.section-heading h2{margin:0 0 5px}.section-heading .profile-meta{margin:0}.map-badge{flex-shrink:0;padding:7px 10px;border-radius:20px;background:#e8f2ff;color:#145cb5;font-size:.74rem;font-weight:850}#routeMap{height:clamp(330px,58vh,560px);width:100%;margin-top:14px;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#e5edf5;z-index:1}.map-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:13px;color:var(--muted);font-size:.76rem;font-weight:700}.map-legend span{display:inline-flex;align-items:center;gap:6px}.map-dot{width:11px;height:11px;border-radius:50%;display:inline-block;border:2px solid white;box-shadow:0 0 0 1px #8aa0b8}.map-start{background:#159653}.map-finish{background:#d84a4a}.map-weather{background:#1677d2}.map-note{margin:10px 0 0;color:var(--muted);font-size:.7rem}.route-pin{display:grid;place-items:center;width:28px;height:28px;border:2px solid white;border-radius:50%;color:white;font-size:12px;font-weight:900;box-shadow:0 2px 8px #0005}.start-pin{background:#159653}.finish-pin{background:#d84a4a}.weather-pin{display:grid;place-items:center;width:31px;height:31px;border:2px solid #1677d2;border-radius:50%;background:#fff;font-size:17px;box-shadow:0 2px 8px #0004}.route-pin-wrap,.weather-pin-wrap{background:transparent;border:0}.map-popup{font:13px/1.55 system-ui,sans-serif;min-width:145px}.map-error{padding:18px;color:#a33}.profile-weather-point{cursor:pointer}.profile-weather-point:focus{outline:none}
+html[data-theme="night"] .map-badge{background:#1b3d66;color:#c5e0ff}html[data-theme="night"] .map-legend{color:#b5c5d9}html[data-theme="night"] .map-note{color:#9eafc5}
+@media(max-width:560px){.map-card{padding:15px}#routeMap{height:55vh;min-height:320px;max-height:470px}.map-legend{gap:10px;font-size:.7rem}}
+
+/* Version 1.9 — choix du fond cartographique */
+.map-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}.map-controls label{font-size:.82rem;font-weight:800;color:var(--text)}.map-controls select{min-height:44px;min-width:210px;max-width:100%;padding:9px 36px 9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);font:inherit;font-weight:700}.map-controls select:focus{outline:3px solid #1677d233;border-color:#1677d2}
+
+/* Version 1.10 : légende du tracé GPX */
+.legend-route-line{display:inline-block;width:25px;height:0;border-top:5px solid #0878dc;border-bottom:2px solid #fff;filter:drop-shadow(0 0 1px #334155);border-radius:4px}

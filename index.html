@@ -9,6 +9,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -20,10 +21,10 @@
         <p>Votre météo de sortie, kilomètre après kilomètre · CCNay</p>
       </div>
     </div>
-    <button id="installBtn" class="btn-secondary" type="button" hidden>Installer</button>
+    <div class="topbar-actions"><button id="themeToggle" class="theme-toggle" type="button" aria-label="Activer le mode nuit" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Mode nuit</span></button><button id="installBtn" class="btn-secondary" type="button" hidden>Installer</button></div>
   </header>
 
-  <main class="container">
+  <main class="container" id="homeSection">
     <form id="mtForm" class="card" aria-label="Analyse météo d’un parcours GPX">
       <label class="field">
         <span>Fichier GPX</span>
@@ -68,12 +69,25 @@
       <button type="submit" class="btn-primary">Calculer la météo du parcours</button>
     </form>
 
-    <section id="summaryBox" class="card summary" hidden aria-live="polite"></section>
+    <section id="summaryBox" class="card summary route-summary" hidden aria-live="polite" aria-label="Résumé de votre parcours"></section>
 
     <section id="profileWrap" class="card" hidden aria-label="Profil altimétrique et météo">
       <h2>Profil altimétrique &amp; météo du parcours</h2>
       <p id="profileMeta" class="profile-meta">Les conditions météo seront positionnées directement sur le profil.</p>
       <div class="profile-chart-wrap"><svg id="elevationSvg" viewBox="0 0 700 240" role="img" aria-label="Profil altimétrique avec repères météo"></svg></div><div class="profile-legend"><span><i class="legend-line"></i> Dénivelé</span><span><i class="legend-dot"></i> Point météo</span><span class="legend-hint">Les prévisions détaillées sont affichées juste en dessous.</span></div>
+    </section>
+
+    <section id="mapWrap" class="card map-card" hidden aria-label="Carte topographique du parcours">
+      <div class="section-heading"><div><h2>Carte topographique</h2><p class="profile-meta">Trace GPX, départ, arrivée et points météo.</p></div><span class="map-badge">⛰ Relief</span></div>
+      <div class="map-controls"><label for="mapStyleSelect">Style de carte</label><select id="mapStyleSelect" aria-label="Choisir le fond de carte"><option value="topo">⛰️ Topographique</option><option value="cycling">🚴 Cyclisme</option><option value="standard">🗺️ Classique</option><option value="satellite">🛰️ Satellite</option><option value="ign">🇫🇷 Plan IGN</option></select></div>
+      <div id="routeMap" role="application" aria-label="Carte du parcours cycliste"></div>
+      <div class="map-legend"><span><i class="legend-route-line"></i> Tracé GPX</span><span><i class="map-dot map-start"></i> Départ</span><span><i class="map-dot map-finish"></i> Arrivée</span><span><i class="map-dot map-weather"></i> Point météo</span></div>
+      <p class="map-note">Le tracé GPX reste affiché au-dessus du fond de carte, même si les tuiles météo ou cartographiques tardent à charger. Connexion Internet nécessaire pour les fonds de carte. Les fonds IGN, OpenStreetMap, CyclOSM et Esri restent soumis à leurs conditions d’utilisation.</p>
+    </section>
+
+    <section id="weatherRefreshPanel" class="card refresh-panel" hidden aria-label="Actualisation météo">
+      <div class="refresh-head"><div><strong>Actualisation météo</strong><small id="refreshStatus">Automatique toutes les 15 minutes · Wi-Fi et données mobiles</small></div><span id="refreshIndicator" class="refresh-indicator">● Active</span></div>
+      <div class="refresh-actions"><span id="lastRefreshLabel">Dernière mise à jour : —</span><button id="refreshNowBtn" class="refresh-button" type="button">↻ Actualiser maintenant</button></div>
     </section>
 
     <section id="resultsWrap" class="card" hidden aria-label="Prévisions météo détaillées">
@@ -83,15 +97,23 @@
       </div>
     </section>
 
-    <details class="card help-box">
+    <details class="card help-box" id="settingsSection">
       <summary>Comment installer l’application (Android / iPhone)</summary>
       <p><strong>Android (APK hors Play Store) :</strong> téléchargez le fichier <code>.apk</code> partagé, autorisez l’installation depuis votre navigateur ou gestionnaire de fichiers si demandé, puis lancez l’application.</p>
       <p><strong>iPhone / iPad (Safari) :</strong> ouvrez cette page dans <strong>Safari</strong>, appuyez sur <strong>Partager</strong> puis sur <strong>Sur l’écran d’accueil</strong>.</p>
     </details>
   </main>
 
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <a class="bottom-nav-item is-active" href="#homeSection" data-nav="home"><span aria-hidden="true">⌂</span><small>Accueil</small></a>
+    <a class="bottom-nav-item" href="#mapWrap" data-nav="route"><span aria-hidden="true">🚴</span><small>Parcours</small></a>
+    <a class="bottom-nav-item" href="#resultsWrap" data-nav="weather"><span aria-hidden="true">☀</span><small>Météo</small></a>
+    <a class="bottom-nav-item" href="#settingsSection" data-nav="settings"><span aria-hidden="true">⚙</span><small>Réglages</small></a>
+  </nav>
+
   <footer class="app-copyright" aria-label="Copyright">© 2026 S.NOVI@CCNAY</footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="./app.js"></script>
 </body>
 </html>
